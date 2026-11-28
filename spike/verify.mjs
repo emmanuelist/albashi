@@ -1,13 +1,14 @@
 // Read-only: checks Albashi's two decisive transactions on Celo mainnet. No wallet, no keys.
 //   cd spike && npm ci && node verify.mjs
-// E-018: the agent paid a real freelancer exactly the line the owner signed, tagged.
-// E-019: the owner stopped the agent from the desk in one transaction (revoke of its key).
+// The payment (E-020): the agent paid a real freelancer exactly the line the owner signed, tagged.
+// The stop (E-021): the owner stopped the agent from the desk in one transaction (revoke of its key).
+// Both are the ones in the demo film. The first pair (E-018 0xfe750155…, E-019 0x0fd2eb83…) passes the same checks.
 import { createPublicClient, http, decodeEventLog, erc20Abi, formatUnits, getAddress, parseAbi } from 'viem';
 import { celo } from 'viem/chains';
 import { verifyTx } from '@celo/attribution-tags';
 
-const RUN = '0xfe750155a452f2ee358a6983165e9f5b544b59ba0c8baeb4a888f3637b0c9889';    // E-018
-const REVOKE = '0x0fd2eb83f29afa64940df3cbf08af305fc89d49d100ecb9672251b50d8256341'; // E-019
+const RUN = '0x52143e47a6be6b9ac184eba046a2bbea3b7d559df7ff8083d67d0781b7cd28d1';    // E-020, 28 Nov 19:25 WAT
+const REVOKE = '0x3b322ea325d027ce0bcb618952136e484d4cbeadb75b610361262636a3a945dd'; // E-021, 28 Nov 19:27 WAT
 const ORCHESTRATOR = '0xaf140d0416a994aebb3fa6212b16ce6700f09751'; // Altana's (Porto) Orchestrator on Celo
 const AGENT = '0x1Bce3F6267983dfAb58CED6261EF05a28E168ce8';        // the agent wallet on file (ERC-8004 agent 10095)
 const OWNER = '0x0EcaaFc1Bd6f7033d6eb038d8Cbc8a55f900D4B1';        // the agency owner's Altana wallet
@@ -30,18 +31,19 @@ const toFreelancer = receipt.logs
   .reduce((s, e) => s + e.args.value, 0n);
 
 const checks = [
-  ['E-018 sent by the agent wallet on file', getAddress(tx.from) === getAddress(AGENT), tx.from],
-  ['E-018 sent to Altana\'s Orchestrator, acting as the owner\'s wallet', getAddress(tx.to) === getAddress(ORCHESTRATOR), tx.to],
-  ['E-018 mined successfully', receipt.status === 'success', `block ${receipt.blockNumber}`],
-  [`E-018 attribution tag ${CODE} at the end of the calldata`, Boolean(tag?.codes?.includes(CODE)), JSON.stringify(tag)],
-  ['E-018 the pay-run contract paid the freelancer ₦1,500 in cNGN', toFreelancer === 1_500_000_000n, `${formatUnits(toFreelancer, 6)} cNGN to ${FREELANCER}`],
-  ['E-019 the owner\'s wallet called revoke on itself', getAddress(rtx.from) === getAddress(OWNER) && getAddress(rtx.to) === getAddress(OWNER) && rtx.input.startsWith(REVOKE_SELECTOR), `${rtx.input.slice(0, 10)} from ${rtx.from}`],
-  ['E-019 mined successfully', rreceipt.status === 'success', `block ${rreceipt.blockNumber}`],
+  ['payment  sent by Albashi\'s agent wallet', getAddress(tx.from) === getAddress(AGENT), tx.from],
+  ['payment  sent through Altana, acting as the owner\'s wallet', getAddress(tx.to) === getAddress(ORCHESTRATOR), tx.to],
+  ['payment  confirmed on Celo', receipt.status === 'success', `block ${receipt.blockNumber}`],
+  [`payment  carries the attribution tag ${CODE}`, Boolean(tag?.codes?.includes(CODE)), JSON.stringify(tag)],
+  ['payment  the payroll contract paid Tommy exactly ₦1,500 in cNGN', toFreelancer === 1_500_000_000n, `${formatUnits(toFreelancer, 6)} cNGN to ${FREELANCER}`],
+  ['stop     the owner\'s wallet revoked the agent\'s key', getAddress(rtx.from) === getAddress(OWNER) && getAddress(rtx.to) === getAddress(OWNER) && rtx.input.startsWith(REVOKE_SELECTOR), `${rtx.input.slice(0, 10)} from ${rtx.from}`],
+  ['stop     confirmed on Celo', rreceipt.status === 'success', `block ${rreceipt.blockNumber}`],
 ];
-// The agent's key was given back afterwards (E-019), so "stopped" is proven by the revoke itself, not by today's state.
+// The agent's key was given back afterwards (E-021), so "stopped" is proven by the revoke itself, not by today's state.
 const key = await pub.readContract({ address: OWNER, abi: parseAbi(['function getKey(bytes32) view returns ((uint40 expiry, uint8 keyType, bool isSuperAdmin, bytes publicKey))']), functionName: 'getKey', args: ['0x655198e5d3b27ac148df494a3b87f73f2aeba50bcfaa838c9c126e7216df4750'], blockNumber: rreceipt.blockNumber })
   .then(() => 'present', (e) => (/e57b6304|KeyDoesNotExist/.test(String(e?.message)) ? 'gone' : 'unreadable'));
-checks.push(['E-019 the agent\'s key was gone right after the revoke', key === 'gone', `getKey at block ${rreceipt.blockNumber}: ${key}`]);
+checks.push(['stop     the agent\'s key was gone in that same block', key === 'gone', `getKey at block ${rreceipt.blockNumber}: ${key}`]);
 
+console.log(`Checking on Celo: payment ${RUN.slice(0, 6)}…${RUN.slice(-4)} (₦1,500 to Tommy) and stop ${REVOKE.slice(0, 6)}…${REVOKE.slice(-4)}`);
 for (const [what, ok, detail] of checks) console.log(`${ok ? 'PASS' : 'FAIL'}  ${what}  (${detail})`);
 process.exit(checks.every((c) => c[1]) ? 0 : 1);

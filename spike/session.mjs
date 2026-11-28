@@ -1,5 +1,5 @@
 // Read-only: what the agent's session key may do on the owner's Altana wallet, read from Celo mainnet now.
-// No wallet, no keys.   cd spike && npm ci && node session.mjs
+// No wallet, no keys.   cd spike && npm ci && node session.mjs [--block <n>]   (--block reads the wallet as it was then)
 // Prints the key's expiry, every call it is allowed to make (the allowlist) and its spending caps.
 import { createPublicClient, http, formatEther, parseAbi } from 'viem';
 import { celo } from 'viem/chains';
@@ -21,13 +21,15 @@ const ACCOUNT = parseAbi([
 ]);
 
 const pub = createPublicClient({ chain: celo, transport: http('https://forno.celo.org', { retryCount: 4 }) });
-const block = await pub.getBlockNumber();
+const at = process.argv.indexOf('--block');
+const block = at > 0 ? BigInt(process.argv[at + 1].replace(/[,_]/g, '')) : await pub.getBlockNumber();
 const read = (functionName) => pub.readContract({ address: OWNER, abi: ACCOUNT, functionName, args: [KEY], blockNumber: block });
 const short = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
-const key = await read('getKey').catch(() => null);
+// Only the wallet's own KeyDoesNotExist (0xe57b6304) means "no key"; any other failure is a failed read, and says so.
+const key = await read('getKey').catch((e) => { if (/e57b6304|KeyDoesNotExist/.test(String(e?.message))) return null; throw e; });
 console.log(`The agent's session key ${short(KEY)} on the owner's wallet ${short(OWNER)}, Celo block ${block}`);
 if (!key || key.expiry === 0) {
-  console.log('KEY        not on the wallet: the agent can do nothing');
+  console.log('KEY        not on the wallet (KeyDoesNotExist): the agent can do nothing');
   process.exit(0);
 }
 const [packed, caps] = await Promise.all([read('canExecutePackedInfos'), read('spendInfos')]);

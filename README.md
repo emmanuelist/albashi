@@ -44,7 +44,7 @@ Why self-relay: Altana's relay submits a session's actions itself, so an app's a
 
 ## Verify without trusting this README
 
-Read-only, no wallet, no keys. It checks E-018 and E-019 directly on Celo:
+Read-only, no wallet, no keys. It checks the payment and the stop shown in the demo film (E-020, E-021) directly on Celo. The first pair (E-018, E-019) passes the same checks; their hashes are in the script. `node session.mjs` reads what the agent's session key may do, and `node session.mjs --block 83989686` reads the same wallet at the stop's block, where the key no longer exists.
 
 ```bash
 git clone https://github.com/emmanuelist/albashi && cd albashi/spike
@@ -53,14 +53,15 @@ node verify.mjs
 ```
 
 ```text
-PASS  E-018 sent by the agent wallet on file  (0x1bce3f6267983dfab58ced6261ef05a28e168ce8)
-PASS  E-018 sent to Altana's Orchestrator, acting as the owner's wallet  (0xaf140d0416a994aebb3fa6212b16ce6700f09751)
-PASS  E-018 mined successfully  (block 83967858)
-PASS  E-018 attribution tag celo_3f5cac8c49f6 at the end of the calldata  ({"codes":["celo_3f5cac8c49f6"],"schemaId":0})
-PASS  E-018 the pay-run contract paid the freelancer ₦1,500 in cNGN  (1500 cNGN to 0xFF8175D609814fb3a9A2e0Bc10D5ac8e36f48D79)
-PASS  E-019 the owner's wallet called revoke on itself  (0xb75c7dc6 from 0x0ecaafc1bd6f7033d6eb038d8cbc8a55f900d4b1)
-PASS  E-019 mined successfully  (block 83969709)
-PASS  E-019 the agent's key was gone right after the revoke  (getKey at block 83969709: gone)
+Checking on Celo: payment 0x5214…28d1 (₦1,500 to Tommy) and stop 0x3b32…45dd
+PASS  payment  sent by Albashi's agent wallet  (0x1bce3f6267983dfab58ced6261ef05a28e168ce8)
+PASS  payment  sent through Altana, acting as the owner's wallet  (0xaf140d0416a994aebb3fa6212b16ce6700f09751)
+PASS  payment  confirmed on Celo  (block 83989594)
+PASS  payment  carries the attribution tag celo_3f5cac8c49f6  ({"codes":["celo_3f5cac8c49f6"],"schemaId":0})
+PASS  payment  the payroll contract paid Tommy exactly ₦1,500 in cNGN  (1500 cNGN to 0xFF8175D609814fb3a9A2e0Bc10D5ac8e36f48D79)
+PASS  stop     the owner's wallet revoked the agent's key  (0xb75c7dc6 from 0x0ecaafc1bd6f7033d6eb038d8cbc8a55f900d4b1)
+PASS  stop     confirmed on Celo  (block 83989686)
+PASS  stop     the agent's key was gone in that same block  (getKey at block 83989686: gone)
 ```
 
 ## How a pay run works
@@ -124,7 +125,7 @@ forge build && forge test     # Foundry 1.8.x; 33 tests, no network needed
 | [contracts/](contracts/) | the pay-run contract (Foundry): `src/PayRun.sol`, 33 tests incl. failure paths and a fuzzed rate floor |
 | [apps/agent/](apps/agent/) | the agent: Textile quotes, self-relay, session setup, `scripts/proof-run.ts` (the live run) |
 | [apps/web/](apps/web/) | the proof page, the owner desk and freelancer receipts at [albashi.vercel.app](https://albashi.vercel.app) |
-| [spike/](spike/) | the mainnet spikes: `spike.mjs` (session, swap, payout, revoke), `selfrelay.mjs` (self-relay), `verify.mjs` (read-only check of E-018 and E-019) |
+| [spike/](spike/) | the mainnet spikes: `spike.mjs` (session, swap, payout, revoke), `selfrelay.mjs` (self-relay), `verify.mjs` (read-only check of the filmed payment and stop, E-020 and E-021), `session.mjs` (what the agent's key may do, at any block) |
 | [docs/](docs/) | [STATE](docs/STATE.md) · [PLAN](docs/PLAN.md) · [DECISIONS](docs/DECISIONS.md) · [EVIDENCE](docs/EVIDENCE.md) (claims and proofs) · [CONTEXT](docs/CONTEXT.md) (verified addresses, SDK calls, traps) |
 | [AGENTS.md](AGENTS.md) | build rules for anyone, human or agent, working on this repo |
 

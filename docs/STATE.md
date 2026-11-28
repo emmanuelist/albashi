@@ -13,7 +13,7 @@ _Last verified: 2026-11-28 14:10 UTC_
 |---|---|---|
 | A real freelancer paid from the deployed desk: ₦1,500 to Tommy Braz, exactly the signed line, tagged inner (`altana,celo_…`) and outer | on-chain read, verifyTx, his balance | E-018 |
 | The owner stopped the agent from the desk (revoke, tagged); the agent's next call was refused by Altana's relay; re-granted, fee cap restored to 3 CELO/day | getKey, relay simulation before/after | E-019 |
-| `spike/verify.mjs` checks E-018 and E-019 read-only: 8/8 PASS | node verify.mjs, 28 Nov | README |
+| `spike/verify.mjs` checks E-020 and E-021 (the filmed pair) read-only: 8/8 PASS; `spike/session.mjs` reads the key at any block | node verify.mjs / session.mjs, 28 Nov | README |
 | Live refusal on the desk and the proof page: NotSigned (stranger added) and NotOwner (stranger sends) | /api/try, eth_call | E-011 |
 | Desk: payroll words, names, history, pay again, signing summary, stop the agent; receipt page per payment; shared tokens on a 4px scale | rendered 320-1440, ui-audit clean | commit 5cc6abb |
 | Altana SDK 1.2.0 in agent and web; runs carry Altana's inner tag and our outer tag | mined run E-018 | commit 23a6074 |

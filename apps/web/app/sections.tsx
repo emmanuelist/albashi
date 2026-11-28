@@ -136,8 +136,8 @@ export default async function Sections() {
         <h2 id="proof-title" className="sheet-title">Don’t take the page’s word for it.</h2>
         <p className="sheet-lede">
           This page checked the payment to Albashi’s first real freelancer (E-018) against Celo mainnet; the result and when
-          it ran are below. The repo’s script checks the same payment and the owner stopping the agent (E-019), with no
-          wallet and no keys.
+          it ran are below. The repo’s script checks his second payment and the owner stopping the agent, both filmed
+          for the demo (E-020, E-021), with no wallet and no keys.
         </p>
 
         <div className="checks" role="group" aria-label="Live checks of E-018">
