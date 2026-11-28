@@ -5,8 +5,8 @@
 import { getAddress, type Address } from 'viem';
 
 export const PAYEES: Record<Address, string> = {
-  [getAddress('0xBAa4A23304101524f849935C5038073fF1cAE33b')]: 'Test payee A',
-  [getAddress('0x57f0A680179e239Ed8E60f732651840E080458E8')]: 'Test payee B',
+  [getAddress('0xBAa4A23304101524f849935C5038073fF1cAE33b')]: 'Our test wallet A',
+  [getAddress('0x57f0A680179e239Ed8E60f732651840E080458E8')]: 'Our test wallet B',
   // The first real freelancer: a photographer in Surulere, Lagos (his public business name), 28 Nov.
   [getAddress('0xFF8175D609814fb3a9A2e0Bc10D5ac8e36f48D79')]: 'Tommy Braz (photography)',
 };

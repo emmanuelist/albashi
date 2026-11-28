@@ -18,9 +18,9 @@ import {
   watDay,
   type Movement,
 } from './lib/proof';
-import { Suspense } from 'react';
 import { cachedMovement, cachedRate, cachedTxTime } from './lib/cached';
-import Sections from './sections';
+import ForAgencies from './for-agencies';
+import { Footer } from './sections';
 import AlbashiMark from './mark';
 import TryLive from './try-live';
 import LiveRefusal from './live-refusal';
@@ -220,7 +220,7 @@ export default async function Home() {
       <nav className="box r-nav nav" aria-label="Albashi">
         <a href="#how">How it works</a>
         <span aria-hidden="true">·</span>
-        <a href="#proof">Proof on Celo</a>
+        <a href="/proof">Proof on Celo</a>
         <span aria-hidden="true">·</span>
         <a href="https://github.com/emmanuelist/albashi">Docs</a>
       </nav>
@@ -300,10 +300,8 @@ export default async function Home() {
         <span className="action-label">Try to pay someone not on the payslip</span>
       </TryLive>
       </div>
-      {/* Streamed: the sections below the fold never hold up the first screen. */}
-      <Suspense fallback={null}>
-        <Sections />
-      </Suspense>
+      <ForAgencies rate={rate ? `₦${formatUnits2((rate.buyUnits * 10n ** 6n) / rate.sellUnits)}` : null} />
+      <Footer />
     </main>
   );
 }

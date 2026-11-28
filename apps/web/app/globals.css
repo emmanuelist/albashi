@@ -453,3 +453,27 @@ main { background: linear-gradient(180deg, #1a1838 0, #1d1b2e 700px, #191826 100
 .card:focus { outline: 2px solid #fff; outline-offset: 3px; }
 h1.body { margin: 0; font-weight: inherit; }
 .ref { white-space: normal; overflow-wrap: anywhere; }
+
+/* ---- the home page below the lock screen, for the agency owner: who does what, what it costs, how to start */
+.roles { margin: 2.5rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; border-top: 1px solid var(--sheet-rule); }
+.role { padding-top: 1.5rem; }
+.role-who { margin: 0; font-size: 1.3125rem; font-weight: 500; line-height: 1.3; }
+.role-text { margin: 0.6rem 0 0; font-size: 1.0625rem; line-height: 1.6; color: var(--sheet-quiet); }
+.costs { margin: 1.25rem 0 0; border-top: 1px solid var(--sheet-rule); }
+.costs > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid var(--sheet-rule); }
+.costs dt { font-weight: 500; }
+.costs dd { margin: 0; max-width: 60ch; font-size: 1.0625rem; line-height: 1.6; color: var(--sheet-quiet); }
+.costs .mono, .start .mono { font-family: var(--sms); font-size: 0.95em; color: var(--sheet-ink); }
+.start { margin-top: 3rem; display: flex; align-items: flex-start; gap: 2rem; }
+.cta { display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 48px; padding: 0 1.5rem; border-radius: 10px; font-weight: 500; text-decoration: none !important; }
+.cta-primary { background: var(--sheet-gold); color: #1b1726 !important; }
+.cta-primary:hover { background: #e3c189; }
+.start-note { margin: 0; max-width: 56ch; font-size: 1.0625rem; line-height: 1.6; color: var(--sheet-quiet); }
+.to-proof { margin: 3rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--sheet-rule); font-size: 1.0625rem; color: var(--sheet-quiet); }
+@media (max-width: 760px) {
+  .roles { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .role { padding: 1.25rem 0; border-bottom: 1px solid var(--sheet-rule); }
+  .costs > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .start { flex-direction: column; gap: 1.25rem; }
+  .cta { width: 100%; }
+}

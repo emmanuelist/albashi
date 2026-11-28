@@ -648,7 +648,7 @@ export default function DeskApp(props: DeskProps) {
         </Link>
         <nav className="dk-tabs" aria-label="Albashi">
           <Link href="/desk" aria-current="page">Desk</Link>
-          <Link href="/">Proof on Celo</Link>
+          <Link href="/proof">Proof on Celo</Link>
         </nav>
         <div className="dk-wallet">
           {account ? (

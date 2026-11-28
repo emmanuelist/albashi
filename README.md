@@ -84,6 +84,20 @@ owner ── one transaction revokes the session ──► the agent is stopped
 | Owner desk | payslip, signing, live pay run, stop the agent, receipts | live at [/desk](https://albashi.vercel.app/desk) (E-016, E-018, E-019) |
 | ERC-8004 identity | one identity for Albashi's agent | agent 10095 (E-013) |
 
+## Who it's for, and what's next
+
+**Who:** a small agency that is paid by clients in dollars and pays freelancers in Nigeria in naira. Today Albashi pays from one agency, the team's own (E-018); the home page says so and asks a new agency to [request setup](https://github.com/emmanuelist/albashi/issues/new?template=agency.yml).
+
+**What it costs an agency:** Textile FX's quote with no Albashi markup, because the payroll contract takes no fee ([PayRun.sol](contracts/src/PayRun.sol)). Altana's relay fee, paid in CELO from the owner's wallet, was 0.667 CELO for a two-person run (E-010). There's no minimum: the first freelancer was paid ₦1,500 (E-018).
+
+**Why Celo:** cNGN and Textile FX's firm USD₮→cNGN quotes are here, and Altana's session keys let the owner scope the agent to one contract and revoke it from their own wallet.
+
+**Next, in order (plans, not claims):**
+1. Self-serve agency setup from the desk: a new owner's wallet, the agent's session, and their own payroll contract.
+2. Cash-out to a Nigerian bank, confirmed with a real freelancer, explained on every receipt.
+3. A fee cap sized for a real agency's month.
+4. An audit of PayRun before anyone holds more than a small float in it.
+
 ## Limits
 
 - Three pay runs so far, all from the Albashi team's own agency wallet: two to its own test wallets (E-010, E-016) and ₦1,500 to its first real freelancer, a photographer in Lagos (E-018, [receipt](https://albashi.vercel.app/receipt/0xfe750155a452f2ee358a6983165e9f5b544b59ba0c8baeb4a888f3637b0c9889/1)). No other agency has run payroll yet, and cashing cNGN out to a bank is still being checked with him.

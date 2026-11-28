@@ -1,0 +1,16 @@
+/* The proof page's top bar is the desk's (desk/desk.css .dk-top), so the two product pages read as one app. */
+.proof-page .dk-top { position: sticky; top: 0; z-index: 10; height: var(--sp-16); display: flex; align-items: center; gap: var(--sp-6); padding: 0 var(--gutter); background: var(--surface-bar); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); }
+.proof-page .dk-brand { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; min-width: 44px; font: 600 1.125rem/1 var(--sms); letter-spacing: 0.06em; color: var(--text); text-decoration: none; }
+.proof-page .dk-mark { width: 1.875rem; height: 1.875rem; }
+.proof-page .dk-tabs { display: flex; gap: var(--sp-1); }
+.proof-page .dk-tabs a { display: inline-flex; align-items: center; min-height: 2.5rem; white-space: nowrap; padding: 0 var(--sp-3); border-radius: var(--r-input); text-decoration: none; color: var(--text-muted); font-weight: 500; transition: background 0.18s var(--ease), color 0.18s var(--ease); }
+.proof-page .dk-tabs a:hover { color: var(--text); background: oklch(1 0 0 / 0.06); }
+.proof-page .dk-tabs a[aria-current='page'] { color: var(--text); background: oklch(1 0 0 / 0.1); }
+.proof-page .dk-brand:focus-visible, .proof-page .dk-tabs a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: var(--r-input); }
+.proof-head { padding-bottom: 0; }
+@media (max-width: 760px) {
+  .proof-page .dk-top { gap: var(--sp-3); padding: 0 var(--sp-4); }
+  .proof-page .dk-tabs a { min-height: 44px; padding: 0 var(--sp-2); }
+}
+.proof-page { font-family: var(--display); }
+.proof-page .proof-head + .sheet { padding-top: clamp(40px, 5vw, 64px); }

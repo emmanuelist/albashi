@@ -1,0 +1,24 @@
+name: Set up Albashi for my agency
+description: Ask for Albashi to pay your agency's freelancers in naira. Self-serve setup isn't built yet.
+title: "Agency setup: "
+labels: ["agency-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Albashi runs one agency today. Setting up a new one (its wallet, the agent's permission and its payroll contract) is what we build next. This tells us you want it.
+        This issue is public: don't post phone numbers, emails, wallet keys or anyone's bank details.
+  - type: input
+    id: people
+    attributes:
+      label: How many freelancers do you pay in Nigeria?
+      placeholder: e.g. 4
+  - type: input
+    id: often
+    attributes:
+      label: How often do you pay them?
+      placeholder: e.g. monthly, per project
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you pay them today, and what goes wrong?

@@ -1,5 +1,5 @@
-// Below the first viewport: how a pay run works (and which parts already run on mainnet), the README's
-// verification run live against Celo, every proof with its time, and the limits. Every sentence here has a
+// The /proof page: how a pay run works (and which parts already run on mainnet), the latest real pay run
+// checked live against Celo, every proof with its time, and the limits. Every sentence here has a
 // row in docs/EVIDENCE.md or says plainly that the part is not built.
 import { Fragment } from 'react';
 import {
@@ -38,12 +38,14 @@ type Step = { n: string; title: string; text: string; proven?: Ref[]; notBuilt?:
 
 const tx = (label: string, hash: string): Ref => ({ label: `${label} ${short(hash)}`, href: celoscan(hash) });
 
+const AGENT_REFUSED_LOG = `${REPO_URL}/blob/main/docs/evidence/agent-tries-after-stop-2026-11-28T12-55-48-476Z.json`;
+
 const STEPS: Step[] = [
   {
     n: '01',
     title: 'You sign the payslip',
     text: 'Who gets paid, how much cNGN each, the most USD₮ to spend, the lowest naira rate you accept, and a deadline. You keep a USD₮ float in the pay-run contract that only a payslip you signed can spend.',
-    proven: [tx('signed on the desk', EVIDENCE.deskRun), tx('float deposit', EVIDENCE.floatDeposit), tx('pay-run contract', EVIDENCE.payRunDeploy)],
+    proven: [tx('signed on the desk', EVIDENCE.firstFreelancer), tx('float deposit', EVIDENCE.floatDeposit), tx('pay-run contract', EVIDENCE.payRunDeploy)],
   },
   {
     n: '02',
@@ -55,7 +57,7 @@ const STEPS: Step[] = [
     n: '03',
     title: 'The agent converts and pays each line',
     text: 'The pay-run contract fills a firm Textile FX quote, checks the rate it got against your floor, and pays exactly the lines you signed. The agent sends the transaction itself, with Albashi’s attribution tag.',
-    proven: [tx('pay run', EVIDENCE.payRun), tx('pay run from the desk', EVIDENCE.deskRun)],
+    proven: [tx('paid a freelancer', EVIDENCE.firstFreelancer), tx('first pay run', EVIDENCE.payRun)],
   },
   {
     n: '04',
@@ -63,8 +65,9 @@ const STEPS: Step[] = [
     text: 'A payslip with a payee you didn’t sign is refused before anything is sent. After you revoke, the session refuses everything.',
     proven: [
       { label: 'refusal log', href: PAYSLIP_REFUSAL.proof },
-      tx('revoke', OWNER_TXS.revoke),
-      tx('revoke', OWNER_TXS.revoke2),
+      tx('stopped from the desk', EVIDENCE.deskRevoke),
+      { label: 'its next call refused', href: AGENT_REFUSED_LOG },
+      tx('earlier revoke', OWNER_TXS.revoke),
       { label: 'over-cap log', href: REFUSAL.proof },
     ],
   },
@@ -84,8 +87,10 @@ const PROOFS: { id: string; what: string; hash?: string; log?: string }[] = [
   { id: 'E-011', what: 'The same payslip with a payee added was refused (NotSigned) before anything was signed or sent', log: PAYSLIP_REFUSAL.proof },
   { id: 'E-013', what: 'The agent registered its ERC-8004 identity, agent 10095', hash: EVIDENCE.erc8004 },
   { id: 'E-015', what: 'The owner raised the agent’s daily network-fee cap to 3 CELO on its own wallet, tagged', hash: EVIDENCE.feeCap },
-  { id: 'E-018', what: 'The first real freelancer paid: ₦1,500 to Tommy Braz, a photographer in Lagos, exactly the signed line, at ₦1,440.57 per USD₮ (signed floor ₦1,426.15)', hash: EVIDENCE.firstFreelancer },
   { id: 'E-016', what: 'A pay run signed by the owner on the desk in MetaMask: ₦750 and ₦800, exactly the signed lines, at ₦1,442.09 per USD₮ (signed floor ₦1,427.67)', hash: EVIDENCE.deskRun },
+  { id: 'E-018', what: 'The first real freelancer paid: ₦1,500 to Tommy Braz, a photographer in Lagos, exactly the signed line, at ₦1,440.57 per USD₮ (signed floor ₦1,426.15)', hash: EVIDENCE.firstFreelancer },
+  { id: 'E-019', what: 'The owner stopped the agent from the desk in one transaction (revoke of its key); its next call was refused by Altana’s relay', hash: EVIDENCE.deskRevoke },
+  { id: 'E-019', what: 'The owner gave the agent its permission back, with the 3 CELO daily fee cap', hash: EVIDENCE.deskRegrant },
 ];
 
 const LIMITS = [
@@ -130,14 +135,14 @@ export default async function Sections() {
       <section id="proof" className="sheet" aria-labelledby="proof-title">
         <h2 id="proof-title" className="sheet-title">Don’t take the page’s word for it.</h2>
         <p className="sheet-lede">
-          This page checked the last pay run (E-016, signed by the owner on the desk) against Celo mainnet; the result and
-          when it ran are below. The repo’s script runs the same kind of checks on an earlier payment (E-005), with no wallet
-          and no keys.
+          This page checked the payment to Albashi’s first real freelancer (E-018) against Celo mainnet; the result and when
+          it ran are below. The repo’s script checks the same payment and the owner stopping the agent (E-019), with no
+          wallet and no keys.
         </p>
 
-        <div className="checks" role="group" aria-label="Live checks of E-016">
+        <div className="checks" role="group" aria-label="Live checks of E-018">
           <p className="checks-head">
-            <span>E-016 · {short(EVIDENCE.deskRun)}</span>
+            <span>E-018 · {short(EVIDENCE.firstFreelancer)}</span>
             <span>{run ? `checked ${watDay(run.at)} ${wat(run.at)} WAT` : 'Celo did not answer'}</span>
           </p>
           {run ? (
@@ -152,7 +157,7 @@ export default async function Sections() {
             </ul>
           ) : (
             <p className="checks-down">
-              The checks could not reach Celo just now. Open <a href={celoscan(EVIDENCE.deskRun)}>the transaction on Celoscan</a>{' '}
+              The checks could not reach Celo just now. Open <a href={celoscan(EVIDENCE.firstFreelancer)}>the transaction on Celoscan</a>{' '}
               or run them yourself below.
             </p>
           )}
@@ -169,7 +174,7 @@ node verify.mjs`}</code>
           {PROOFS.map((p, i) => {
             const at = times[i];
             return (
-              <li key={p.id} className="proof">
+              <li key={p.id + (p.hash ?? p.log)} className="proof">
                 <span className="proof-id">{p.id}</span>
                 <span className="proof-what">{p.what}</span>
                 <span className="proof-when">{at ? `${watDay(at)} ${wat(at)}` : p.log ? 'not sent' : ''}</span>
@@ -191,14 +196,20 @@ node verify.mjs`}</code>
         </ul>
       </section>
 
-      <footer className="foot">
-        <p>
-          <span lang="ha">Albashi</span> is Hausa for salary. Built on Celo with Textile FX and Altana for Agents Open for Business.
-        </p>
-        <p>
-          <a href={REPO_URL}>Source and docs</a> · attribution code <code>{ATTRIBUTION_CODE}</code>
-        </p>
-      </footer>
+      <Footer />
     </>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="foot">
+      <p>
+        <span lang="ha">Albashi</span> is Hausa for salary. Built on Celo with Textile FX and Altana for Agents Open for Business.
+      </p>
+      <p>
+        <a href={REPO_URL}>Source and docs</a> · attribution code <code>{ATTRIBUTION_CODE}</code>
+      </p>
+    </footer>
   );
 }

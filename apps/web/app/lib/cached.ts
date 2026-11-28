@@ -61,7 +61,7 @@ const passingRun = unstable_cache(
     if (!run.checks.every((c) => c.ok)) throw new NotAllPassing(run);
     return { checks: run.checks, at: run.at.toISOString() };
   },
-  ['desk-run-checks-v1'],
+  ['run-checks-e018-v1'],
   { revalidate: false },
 );
 

@@ -197,7 +197,7 @@ export const PAYSLIP_REFUSAL = {
   proof: `${REPO}/docs/evidence/proof-run-2026-11-22T07-32-07-970Z.json`,
 } as const;
 
-// ---- E-016 checked live: the pay run the owner signed on the desk, read back from Celo
+// ---- E-018 checked live: the payment to the first real freelancer, read back from Celo
 
 const ORCHESTRATOR = '0xaf140d0416a994aebb3fa6212b16ce6700f09751'; // Altana's (Porto) Orchestrator on Celo
 const AGENT = '0x1Bce3F6267983dfAb58CED6261EF05a28E168ce8'; // the agent wallet on file with the event (D-011)
@@ -208,12 +208,12 @@ export type Check = { what: string; ok: boolean; detail: string };
 export type CheckRun = { checks: Check[]; at: Date };
 
 /**
- * Six checks on E-016 that anyone can repeat from a Celo node: who sent it and where, that it mined, the attribution
+ * Six checks on E-018 that anyone can repeat from a Celo node: who sent it and where, that it mined, the attribution
  * tag, that the payslip inside carries the owner's own signature, and that PayRun paid exactly the signed lines.
  */
 export async function checkDeskRun(): Promise<CheckRun | null> {
   try {
-    const hash = EVIDENCE.deskRun;
+    const hash = EVIDENCE.firstFreelancer;
     const [tx, receipt, tag] = await Promise.all([
       settled(() => client.getTransaction({ hash })),
       settled(() => client.getTransactionReceipt({ hash })),
