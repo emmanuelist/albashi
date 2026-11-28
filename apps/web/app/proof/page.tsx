@@ -31,8 +31,8 @@ export default function ProofPage() {
       <div className="sheet proof-head">
         <h1 className="sheet-title">Proof on Celo.</h1>
         <p className="sheet-lede">
-          Everything Albashi claims, with the transaction that proves it. Read it here, or run the checks yourself with no
-          wallet and no keys.
+          Albashi pays your freelancers in naira, and its agent can only pay the payslip you signed. Here is each claim with
+          the transaction that proves it. Read it here, or run the checks yourself with no wallet and no keys.
         </p>
       </div>
       <Suspense fallback={<p className="sheet sheet-lede">Reading Celo…</p>}>
