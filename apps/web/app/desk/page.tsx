@@ -2,8 +2,8 @@
 // last real run is in the HTML for anyone, with no wallet and no JavaScript; signing and running happen in DeskApp.
 import type { Metadata } from 'next';
 import { cachedRate, cachedTxTime } from '../lib/cached.ts';
-import { DESK_OWNER, SESSION_KEY_HASH, readOwner, readRuns } from '../lib/desk.ts';
-import { EVIDENCE, PAYRUN } from '../lib/proof.ts';
+import { DESK_OWNER, SESSION_KEY_HASH, readAgentLog, readOwner, readRuns } from '../lib/desk.ts';
+import { EVIDENCE, PAYRUN, REFUSED_AFTER_STOP } from '../lib/proof.ts';
 import DeskApp, { type DeskProps } from './desk-app.tsx';
 import './desk.css';
 
@@ -15,16 +15,17 @@ export const metadata: Metadata = {
 };
 
 export default async function Desk() {
-  // The agent's permission history on this wallet (E-019): when the owner stopped it and when it was given back,
-  // each time read from its mined block.
-  const [runs, owner, rate, stoppedAt, restoredAt] = await Promise.all([readRuns(), readOwner(), cachedRate(), cachedTxTime(EVIDENCE.deskRevoke), cachedTxTime(EVIDENCE.deskRegrant)]);
+  // The agent's permission history on this wallet: every stop and give-back of its key, read from the wallet's own
+  // events (readAgentLog). If Celo doesn't answer, the first stop from the desk (E-019) is read by its transaction.
+  const [runs, owner, rate, log] = await Promise.all([readRuns(), readOwner(), cachedRate(), readAgentLog()]);
+  const [stoppedAt, restoredAt] = log ? [null, null] : await Promise.all([cachedTxTime(EVIDENCE.deskRevoke), cachedTxTime(EVIDENCE.deskRegrant)]);
   const props: DeskProps = {
     owner: DESK_OWNER,
     sessionKeyHash: SESSION_KEY_HASH,
-    agentLog: [
+    agentLog: (log ?? [
       ...(stoppedAt ? [{ kind: 'stopped' as const, hash: EVIDENCE.deskRevoke, at: stoppedAt.toISOString() }] : []),
       ...(restoredAt ? [{ kind: 'restored' as const, hash: EVIDENCE.deskRegrant, at: restoredAt.toISOString() }] : []),
-    ],
+    ]).map((e) => ({ ...e, record: e.kind === 'stopped' ? REFUSED_AFTER_STOP[e.hash.toLowerCase()] : undefined })),
     payRun: PAYRUN,
     readAt: new Date().toISOString(),
     rate: rate ? { buyUnits: rate.buyUnits.toString(), readAt: rate.readAt.toISOString() } : null,

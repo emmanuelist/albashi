@@ -171,6 +171,12 @@ export const EVIDENCE = {
   erc8004: '0x025485429c8ddd3d78f4bc117f349ac935209868fb7f59455c8086ea8d179318',
 } as const satisfies Record<string, Hash>;
 
+/** The agent's next call after each stop, refused by Altana's relay: the saved record, by the stop's transaction. */
+export const REFUSED_AFTER_STOP: Record<string, string> = {
+  '0x0fd2eb83f29afa64940df3cbf08af305fc89d49d100ecb9672251b50d8256341': `${REPO}/docs/evidence/agent-tries-after-stop-2026-11-28T12-55-48-476Z.json`, // E-019
+  '0x3b322ea325d027ce0bcb618952136e484d4cbeadb75b610361262636a3a945dd': `${REPO}/blob/main/docs/evidence/agent-tries-after-stop-film-2026-11-28T18-27-33-975Z.json`, // E-021
+};
+
 /**
  * E-007: refused by the Altana session before anything reached Celo, so there is no transaction.
  * The captured run log is the proof. The run lasted 20:06:58–20:07:58 UTC; the refusal came after the swap.

@@ -135,6 +135,53 @@ export async function readRuns(owner: Address = DESK_OWNER): Promise<Run[] | nul
   }
 }
 
+// ---- the agent's permission, as the owner's wallet recorded it: every stop (Revoked) and every give-back
+// (Authorized) of the agent's key since the owner first stopped it from the desk (E-019). Same chunking as the runs.
+const REVOKED = parseAbiItem('event Revoked(bytes32 indexed keyHash)');
+const AUTHORIZED = parseAbiItem('event Authorized(bytes32 indexed keyHash, (uint40 expiry, uint8 keyType, bool isSuperAdmin, bytes publicKey) key)');
+const FIRST_DESK_STOP_BLOCK = 83_969_709n; // E-019, the first revoke from the desk
+export type AgentLogEntry = { kind: 'stopped' | 'restored'; hash: Hash; at: string };
+type KeyEvent = { kind: 'stopped' | 'restored'; hash: Hash; block: string };
+const keyEventsIn = async (owner: Address, start: bigint, end: bigint): Promise<KeyEvent[]> => {
+  const range = { address: owner, args: { keyHash: SESSION_KEY_HASH }, fromBlock: start, toBlock: end } as const;
+  const [revoked, authorized] = await Promise.all([
+    settled(() => client.getLogs({ ...range, event: REVOKED })),
+    settled(() => client.getLogs({ ...range, event: AUTHORIZED })),
+  ]);
+  const tagged = [...revoked.map((l) => ({ l, kind: 'stopped' as const })), ...authorized.map((l) => ({ l, kind: 'restored' as const }))];
+  tagged.sort((a, b) => (a.l.blockNumber === b.l.blockNumber ? a.l.logIndex - b.l.logIndex : a.l.blockNumber < b.l.blockNumber ? -1 : 1));
+  return tagged.map(({ l, kind }) => ({ kind, hash: l.transactionHash, block: l.blockNumber.toString() }));
+};
+const finishedKeyChunk = unstable_cache(
+  async (owner: Address, start: string): Promise<KeyEvent[]> => keyEventsIn(owner, BigInt(start), BigInt(start) + CHUNK - 1n),
+  ['desk-key-chunk-v1'],
+  { revalidate: false },
+);
+const blockTime = unstable_cache(
+  async (block: string): Promise<string> => new Date(Number((await settled(() => client.getBlock({ blockNumber: BigInt(block) }))).timestamp) * 1000).toISOString(),
+  ['desk-block-time-v1'],
+  { revalidate: false },
+);
+
+/** The agent's stops and give-backs, oldest first, the latest `keep` of them; null when Celo didn't answer. */
+export async function readAgentLog(owner: Address = DESK_OWNER, keep = 4): Promise<AgentLogEntry[] | null> {
+  try {
+    const latest = await settled(() => client.getBlockNumber());
+    const starts: bigint[] = [];
+    for (let b = FIRST_DESK_STOP_BLOCK; b <= latest; b += CHUNK) starts.push(b);
+    const events: KeyEvent[] = [];
+    for (let i = 0; i < starts.length; i += 4) {
+      const batch = await Promise.all(starts.slice(i, i + 4).map((b) => (b + CHUNK - 1n < latest ? finishedKeyChunk(owner, b.toString()) : keyEventsIn(owner, b, latest))));
+      events.push(...batch.flat());
+    }
+    const last = events.slice(-keep);
+    return Promise.all(last.map(async (e) => ({ kind: e.kind, hash: e.hash, at: await blockTime(e.block) })));
+  } catch (e) {
+    console.error('desk: agent log unreadable', (e as Error).message?.slice(0, 200));
+    return null;
+  }
+}
+
 export type Session = {
   expiry: Date;
   live: boolean;

@@ -47,7 +47,7 @@ export type DeskProps = {
   /** The agent's session key on the owner's wallet (E-009, E-011). */
   sessionKeyHash: Hex;
   /** When the owner stopped the agent and gave its permission back (E-019), each time read from Celo. */
-  agentLog: { kind: 'stopped' | 'restored'; hash: Hex; at: string }[];
+  agentLog: { kind: 'stopped' | 'restored'; hash: Hex; at: string; record?: string }[];
 };
 
 type SlipState =
@@ -857,7 +857,7 @@ export default function DeskApp(props: DeskProps) {
                   <li key={e.hash}>
                     <span className="log-when mono">{watDate(new Date(e.at))} {wat(new Date(e.at))}</span>
                     {e.kind === 'stopped'
-                      ? <span>Stopped by the owner in one transaction. <a href={celoscanTx(e.hash)} target="_blank" rel="noreferrer">Transaction<Out className="ic-s" /></a> Its next call was refused. <a href={'https://github.com/emmanuelist/albashi/blob/main/docs/evidence/agent-tries-after-stop-2026-11-28T12-55-48-476Z.json'} target="_blank" rel="noreferrer">Record<Out className="ic-s" /></a></span>
+                      ? <span>Stopped by the owner in one transaction. <a href={celoscanTx(e.hash)} target="_blank" rel="noreferrer">Transaction<Out className="ic-s" /></a>{e.record && <> Its next call was refused. <a href={e.record} target="_blank" rel="noreferrer">Record<Out className="ic-s" /></a></>}</span>
                       : <span>Permission given back by the owner. <a href={celoscanTx(e.hash)} target="_blank" rel="noreferrer">Transaction<Out className="ic-s" /></a></span>}
                   </li>
                 ))}
