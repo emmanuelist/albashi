@@ -13,6 +13,7 @@ _Last verified: 2026-11-28 14:10 UTC_
 |---|---|---|
 | A real freelancer paid from the deployed desk: ₦1,500 to Tommy Braz, exactly the signed line, tagged inner (`altana,celo_…`) and outer | on-chain read, verifyTx, his balance | E-018 |
 | The owner stopped the agent from the desk (revoke, tagged); the agent's next call was refused by Altana's relay; re-granted, fee cap restored to 3 CELO/day | getKey, relay simulation before/after | E-019 |
+| Demo film https://youtu.be/GOoSKsz7JCU (2:15, unlisted, plays logged out): payment, live refusal, session key read from Celo, stop and re-grant, verify | oEmbed 200, 28 Nov | docs/VIDEO.md |
 | `spike/verify.mjs` checks E-020 and E-021 (the filmed pair) read-only: 8/8 PASS; `spike/session.mjs` reads the key at any block | node verify.mjs / session.mjs, 28 Nov | README |
 | Live refusal on the desk and the proof page: NotSigned (stranger added) and NotOwner (stranger sends) | /api/try, eth_call | E-011 |
 | Desk: payroll words, names, history, pay again, signing summary, stop the agent; receipt page per payment; shared tokens on a 4px scale | rendered 320-1440, ui-audit clean | commit 5cc6abb |
@@ -28,7 +29,6 @@ _Last verified: 2026-11-28 14:10 UTC_
 | Agent session on the owner wallet | Celo mainnet | PayRun.run only, until 21 Jan 2027, 3 CELO/day fee cap | 2026-11-28 13:00 UTC |
 
 ## Broken or unverified
-- No demo video yet (Altana's "shown in the demo" requirements depend on it)
 - No outside agency has run payroll; traction is three runs from the team's own agency wallet
 - cNGN cash-out to a Nigerian bank not yet done by a real freelancer
 - PayRun not audited; the refusal is shown as a simulation against mainnet, not a mined revert
