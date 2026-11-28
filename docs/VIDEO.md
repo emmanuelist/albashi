@@ -1,129 +1,158 @@
 # Albashi — the video cut
 
 **Thesis, verbatim:** *Albashi pays your freelancers in naira, and its agent can only pay the payslip you signed.*
+**Tagline:** *Only the payslip you signed.*
 
-Target **2:30**, hard stop **2:45**. The captured rules give no length limit (internal/research/event-rules.md,
-grep "video|minute"), so the margin is for platforms that trim. Judges and AskBots may see only this video, so the
-Altana track's two "shown in the demo" lines must be visible on screen, not narrated:
-- *At least one session key with a spend cap, contract allowlist, or expiry* → chapter 04
-- *A revoke transaction and the agent being stopped* → chapter 06
+Target **2:15**, hard stop **2:30**. The captured rules give no length limit (internal/research/event-rules.md), so the
+margin is for platforms that trim. Judges and AskBots may see only this film, so the Altana track's two "shown in the
+demo" lines must be readable on screen, in the track's own words, not narrated:
+- *Session key with a spend cap, contract allowlist, or expiry* → chapter 03, boxed **ALLOWLIST · EXPIRY · CAP**
+- *A revoke transaction and the agent being stopped* → chapter 05, the revoke on Celoscan inside the stop chapter
 
-Built on Warrant's film system (copied into `internal/film/`): Remotion composition, captions as the source of the
-voice, a beat-gridded score, chapter band, framed browser stage with the live URL, cursor, stamp moments.
+Bar: Warrant (2:19, judged 7/10 cold on 28 Nov). Its weak spots, which this film must not repeat: an 18 s static jargon
+hook, signing sheets of unreadable small text, a refusal that is only a tooltip, a run of near-identical modals, and an
+ending on a half-empty terminal plus three near-identical end cards. Its strengths, which this film keeps: the live URL
+in the frame from the first seconds, captions highlighted word by word, a chapter band and progress bar, real failures
+with links. The cold judge's review of this script (6/10 as first written) is folded in below.
 
-## Footage
+Built on Warrant's film system (copied into `internal/film/`): Remotion, captions as the source of the voice
+(ElevenLabs, key in `internal/film/.env`), a score on a beat grid, framed browser stage, cursor, stamp moments.
 
-| Source | What it is | Cost |
-|---|---|---|
-| `internal/video/raw/2026-11-28T12-22-53-464Z/` | **Tommy's run** (E-018): owner connected → payslip written → Sign and pay → three checks → PAID 13:23 → receipt. 53.6 s webm + 7 stills | already spent |
-| `internal/video/raw/2026-11-28T12-54-16-583Z/` | **The stop** (E-019): Stop the agent → confirm → stopped → "The agent has no permission on this wallet". 50.0 s webm + 6 stills | already spent |
-| New capture, read-only | proof page first screen; proof page Try → live REFUSED; desk agent panel with its log (visitor view); Tommy's receipt page; Celoscan for E-018 and the revoke | free: no wallet, eth_call only |
-| Terminal | `node spike/verify.mjs`, real output, 8 PASS lines | free |
-
-Both recordings were signed **by the owner's wallet, driven by a recording script** (D-015), not MetaMask. The two
-recordings were made before the 28 Nov UI pass, so the desk looks slightly different from today's: each shot is
-labelled with its recording time, and the new captures are labelled "today".
+## Footage rules
+- **One design.** Everything is shot on today's pages (the desk, the receipt, the proof page). The 28 Nov recordings
+  were made before the UI pass. Only one moment in them can't be re-shot honestly: the checks ticking in while
+  the transaction confirms. Two options (the user's choice, see "Open decision"):
+  - **A, free:** cut from Sign and pay to the run as Celo recorded it, labelled `AS RECORDED ON CELO · 28 NOV 13:23`.
+  - **B, about $1.10 USD₮ plus relay fees:** a second real ₦1,500 to Tommy, shot live on today's desk, with
+    the stop, the refusal and the re-grant as one split-screen take.
+- **No idle frames.** Never show the "Test payee A/B" history from 22 Nov. Every shot starts on its first action.
+- **Real output only.** Each terminal is a real run, captured with timing, never re-typed. Each number is the one
+  in that frame.
+- **Labels: six words or fewer**, upper case, top-left of the stage.
+- **Never on screen:** `.env`, keys, recovery screens. Browser at 100%, no bookmarks bar.
 
 ## Timeline
 
-Narration is written one caption line per sentence. Numbers are read off the screen in that shot, never recited.
+### 01 · Paid (0:00–0:12): open on the money
+- **0:00:** PAID 13:23 lands on Tommy's line, zoomed.
+- **0:03:** pull back to the line: Tommy Braz (photography), ₦1,500.00.
+- **0:06:** cut to his receipt.
+- **The thesis is on screen by 0:08.**
 
-### 00 · Hook card (0:00–0:07)
-Card, no UI. Large type:
-> **You hold dollars. Your freelancer in Lagos needs naira.**
-> **Would you give an agent the keys to your payroll?**
+Lines:
+- "This is a real payment: ₦1,500 to a photographer in Lagos."
+- "No one clicked send. An agent paid him."
+- "And that agent can only pay the payslip you signed."
 
-Voice: "You pay freelancers in Lagos. You hold dollars; they need naira. Would you hand an agent your payroll?"
+Label: `CELO MAINNET · 28 NOV`
 
-### 01 · Only what you signed (0:07–0:20)
-Shot: proof page first screen, 1440, framed, URL `albashi.vercel.app`. Camera settles on the thesis.
-**On screen by 0:10:** the thesis caption, verbatim.
-- "Albashi pays your freelancers in naira."
-- "And its agent can only pay the payslip you signed."
-- "Everything you'll see happened on Celo mainnet."
-Label: `LIVE SITE · today`
+### 02 · The payslip (0:12–0:40)
+- Today's desk with the owner connected. The cursor writes the line: name, wallet, ₦1500.
+- **Zoom to the floor:** "Lowest exchange rate you accept ₦1,426.15".
+- The cursor clicks **Sign and pay**. One mechanism strip, 4 s, built from the real flow:
+  **Owner signs → PayRun checks the signature → Textile FX: USD₮ → cNGN → paid to the line**.
+- Then the outcome: option A or B (see "Footage rules").
+- **Big numbers, re-set from the receipt:** **floor ₦1,426.15 → paid at ₦1,440.57**.
+  This frame shows the floor working and the exchange booked.
+- **Receiving side, 5 s:** Celoscan for E-018, with USD₮ out and cNGN into `0xFF81…8D79`. Zoom on "Exchange booked:
+  $1.04 buys ₦1,500.00 (Textile FX)".
 
-### 02 · Write the payslip (0:20–0:40)
-Shot: Tommy's run, from owner connected to payslip written. Zoom to the line: name, wallet, ₦ amount, then the floor.
-- "The owner writes a payslip: who gets paid, and how much, in naira."
-- "This is a real freelancer: Tommy Braz, a photographer."
-- "And the lowest exchange rate the owner will accept."
-Label: `RECORDED 28 NOV 13:22 WAT · real mainnet · signed by the owner's wallet in a recorded browser`
+Lines:
+- "The owner writes the payslip: who, how much in naira, and the lowest rate they'll take."
+- "One signature."
+- "The agent books the exchange on Textile, and the contract pays exactly that line."
+- "₦1,500, about a dollar. Small, real, mainnet."
 
-### 03 · Signed, swapped, paid (0:40–1:08)
-Mechanism, once (6 s, built from the real flow, before the click):
-**Owner signs → PayRun checks the signature → Textile FX: USD₮ → cNGN → paid to each line**
-Then the same recording, one continuous take: cursor clicks **Sign and pay**, the three checks tick in as they did,
-then the **PAID 13:23** stamp lands, zoomed. Cut to Tommy's receipt page (new capture).
-- "One signature. The agent takes it from there."
-- "It books the exchange on Textile, and pays from the payroll contract."
-- "Paid: exactly the line the owner signed, and nothing else."
-- "Tommy gets a receipt he can check himself."
-Real numbers, big, re-set from the screen: **₦1,500.00 received · cost $1.04 · rate ₦1,440.36 per $1**
-Label: if the confirmation wait is trimmed, `shown at N× speed` over it. The wait is not cut out.
+Labels: `TODAY'S DESK` · option A `AS RECORDED ON CELO · 28 NOV 13:23` · `CELOSCAN`
 
-### 04 · What the agent is allowed to do (1:08–1:24)
-Shot: desk side panel, "What the agent can do", zoomed until it fills the frame (new capture, visitor view).
+### 03 · The key (0:40–1:00)
+- **Real terminal output:** a read-only script reads the agent's session key from the owner's Altana wallet. It
+  shows the target PayRun `0xfa8d…59Af`, `run` only, the expiry 21 Jan 2027, and the 3 CELO/day fee cap.
+- Each part gets a box with the track's word: **ALLOWLIST**, **EXPIRY**, **CAP**.
+- Then the desk's "What the agent can do" panel, zoomed.
+
+Lines:
 - "The agent works from the owner's Altana wallet, under a session key."
-- "It can call one contract, the payroll, until January, inside a daily fee cap."
-- "That permission lives on the owner's wallet, not with us."
-On screen, highlighted row by row: **Pay: only the people and amounts the owner signed · Allowed until 21 Jan · Network fees … of 3.00 CELO today**
+- "It can call one function on one contract."
+- "It ends in January, and it has a daily fee cap."
+- "Anything else, the wallet refuses."
 
-### 05 · Try to cheat it (1:24–1:44) — reversal one
-Shot: proof page (new capture). Cursor clicks **Try to pay someone not on the payslip**. The refusal card answers in
-place; **REFUSED** stamp lands hard, zoomed, minor chord in the score.
-- "So let's cheat. Add a stranger to the signed payslip."
-- "Refused. The signature doesn't match."
-- "And a stranger can't send a payslip at all."
-- "That's Celo answering, live, right now."
-Label: `LIVE · a simulation against mainnet, nothing is sent`
+Label: `READ FROM CELO · TODAY`
 
-### 06 · Stop the agent (1:44–2:14) — the moment, slow down
-Shot: the stop recording. Cursor on **Stop the agent** → confirm → one transaction → panel reads
-"The agent has no permission on this wallet, so it can't pay anyone." Then the agent's next call refused (the
-recorded refusal, `docs/evidence/agent-tries-after-stop-…json`, set as a terminal card). Then the desk's agent log today:
-stopped · its next call refused · permission given back, each with its transaction.
-- "And if the owner changes their mind?"
+### 04 · Cheat it (1:00–1:12)
+- Proof page. The cursor clicks **Try to pay someone not on the payslip**.
+- **REFUSED** lands, zoomed, on a minor chord, with today's time in the frame.
+
+Lines:
+- "Add a stranger to the signed payslip?"
+- "Refused. Celo, live, right now."
+
+Label: `LIVE · NOTHING SENT`
+
+### 05 · Stop it (1:12–1:50): the moment, slow down
+1. The cursor clicks **Stop the agent**, then confirm.
+2. **Celoscan:** the revoke transaction, Success, from the owner's wallet, 13:54. A **REVOKED** stamp lands.
+3. **Real terminal output:** the agent tries again, and Altana's relay refuses it. This is the recorded refusal
+   `docs/evidence/agent-tries-after-stop-…json`, replayed from its log with a label, or captured live under option B.
+4. The desk: "The agent has no permission on this wallet". Sign and pay can no longer pay.
+5. The agent log today: stopped · next call refused · permission given back, each with its transaction.
+
+Under option B, steps 1–3 and the re-grant are one split-screen take: the desk on the left, the agent's terminal on
+the right.
+
+Lines:
+- "Change your mind?"
 - "One transaction. The agent's key is gone."
-- "Its next call was refused, by Altana's relay."
-- "Then the owner gave the permission back, and that's on the record too."
-Labels: `RECORDED 28 NOV 13:54 WAT · revoke transaction on mainnet · signed by the owner's wallet` · log shot `today`
+- "Its next call: refused."
+- "Give it back, and that's on the record too."
 
-### 07 · Check it yourself (2:14–2:30)
-Terminal overlay, real output: `node spike/verify.mjs` → 8 PASS lines land one by one. Cut to Celoscan: E-018, then the revoke.
-- "Don't take our word for it. One read-only script checks both transactions."
+Labels: `REVOKE · CELO MAINNET` · option A step 3 `RECORDED 28 NOV · RELAY LOG`
+
+### 06 · Check it (1:50–2:08)
+- **Full-size terminal:** `cd spike && node verify.mjs`. The 8 PASS lines land one at a time and fill the frame.
+- Cut back to the receipt.
+
+Lines:
+- "Don't trust us. One read-only script checks the payment and the stop."
 - "Every payment carries Celo's attribution tag."
-Label: `read-only · no wallet, no keys`
 
-### End card (2:30–2:38)
-Logo. Tagline: **Only the payslip you signed.**
-Thesis verbatim beneath. `albashi.vercel.app` · `github.com/emmanuelist/albashi` · `cd spike && node verify.mjs`
-One line of limits, small: *Mainnet, unaudited. One real freelancer paid so far.*
+Label: `READ-ONLY · NO KEYS`
+
+### End card (2:08–2:13): one card
+- Logo, and **Only the payslip you signed.**
+- The thesis, verbatim.
+- `albashi.vercel.app` · `github.com/emmanuelist/albashi`
+- Small: *Celo mainnet · unaudited · one real freelancer so far*
+
+## Open decision (the user's)
+**Option A or B** for the confirmation moment. If B, the user sends about $1.10 USD₮ to the owner wallet. Relay fees
+come from the CELO already there: about 0.7 CELO for the run (from the desk's own quote) and about 0.014 CELO for the
+revoke. The re-grant's fee hasn't been checked.
 
 ## Deliberately not in this video
-- The earlier test-wallet runs (E-010, E-016) and the spike's cap refusal (E-007): proven, but they dilute the real payment
-- ERC-8004 registration, x402, self-relay mechanics: in the README and submission, not the film
-- cNGN cash-out to a bank: not done by a freelancer yet, so it isn't shown or implied
-- Architecture beyond the one mechanism diagram; team slide; roadmap; any future promise
-- MetaMask: never named, never shown (D-015)
-- Funding the payroll (Add funds): real, but it's setup, not the claim
+- The earlier test-wallet runs (E-010, E-016) and the spike's cap refusal (E-007)
+- ERC-8004, x402 and the self-relay mechanics: they belong in the README and submission
+- Cash-out to a bank: not done by a freelancer yet, so it is neither shown nor implied
+- Funding the payroll, the team, the roadmap, any future promise
+- MetaMask: never named, never shown (D-015). Recorded runs are signed by the owner's wallet in a recorded browser
+- The 28 Nov "wallet still lists the agent's key" message (a fixed display bug). Under option A, that stretch is cut, with the label `10 S CUT`
 
-## Claims check (before recording; re-check live on the day)
+## Claims check (re-check live on recording day)
 | Line | Backed by | Status 28 Nov |
 |---|---|---|
 | Thesis | C-1 | verified |
-| Real freelancer, Tommy Braz, paid exactly the signed line | C-8, E-018 | verified |
-| Exchange booked on Textile, paid from the payroll contract | C-2, E-018 receipt logs | verified |
-| Session key: one contract, until January, daily fee cap | STATE "Deployed" row (getKey + permissions read 13:00 UTC) | verified, re-read on the day |
-| Stranger added → refused; stranger sends → refused, live | E-011, /api/try | verified, re-run on the day |
-| One transaction stops the agent; next call refused by Altana's relay; given back | C-3, E-019 | verified |
-| One script checks both, 8 PASS | spike/verify.mjs, 28 Nov | verified, re-run on the day |
-| Every payment carries the attribution tag | C-5 (worded "every payment", not every transaction: grants/revokes via Altana's relay are untagged) | verified |
-| "Mainnet, unaudited" | STATE limits | true |
-| Never on screen: "audited", "secure", "production-ready", any yield, any future promise | — | — |
+| ₦1,500 to a photographer in Lagos; an agent paid him | C-8, E-018 | verified |
+| Floor ₦1,426.15, paid at ₦1,440.57; Textile FX; cNGN in | E-018 receipt and logs | verified |
+| Session key: one function on one contract, until January, a daily fee cap | STATE "Deployed" row; the chapter 03 read script must print it from chain | re-read on the day |
+| Stranger added → refused, live | E-011, /api/try | re-run on the day |
+| One transaction revokes; next call refused by the relay; given back | C-3, E-019 | verified |
+| verify.mjs: 8 PASS | spike/verify.mjs | re-run on the day |
+| Every payment carries the tag | C-5 (payments only; relay grants and revokes are untagged) | verified |
+| Never: "audited", "secure", "production-ready", yield, future promises | — | — |
 
 ## Before calling it done
-- Contact sheet beside Warrant's; frame at 0:10 shows the thesis; silence count; one full-res frame for crispness
-- No `.env`, keys or wallet recovery screens in any frame; browser at 100%, no bookmarks bar
-- Then `/benchmark judge` on the rendered film
-- Upload unlisted (anyone with the link), play in a private window, put the link in README, SUBMISSION and the Loops House form
+- **Contact sheet beside Warrant's.** No two neighbouring tiles look alike, and no tile is mostly small text.
+- **Single frames:** the frame at 0:08 shows the thesis; one full-resolution frame is crisp.
+- **Audio:** no silence count above Warrant's.
+- **Cold judge:** `/benchmark judge` on the render. It must score above Warrant's 7.
+- **Upload:** unlisted, play it in a private window, then put the link in the README, SUBMISSION and the Loops House form.
