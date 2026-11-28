@@ -165,22 +165,22 @@ function Card({ id, icon, iconClass, body, time, href, label, declined, heading 
 }
 
 export default async function Home() {
-  const [rate, block, run, stoppedAt] = await Promise.all([cachedRate(), readBlockNumber(), cachedMovement(EVIDENCE.firstFreelancer), cachedTxTime(EVIDENCE.deskRevoke)]);
+  const [rate, block, run, stoppedAt] = await Promise.all([cachedRate(), readBlockNumber(), cachedMovement(EVIDENCE.latestPayment), cachedTxTime(EVIDENCE.latestStop)]);
   const now = new Date();
 
-  // Newest first, as a lock screen stacks them: the owner stopping the agent from the desk (E-019), the real
-  // freelancer's payment and its exchange (E-018, one transaction), then a refusal the visitor can ask for live.
+  // Newest first, as a lock screen stacks them: the owner stopping the agent from the desk (E-021), the real
+  // freelancer's latest payment and its exchange (E-020, one transaction), then a refusal the visitor can ask for live.
   const alerts: Alert[] = [
     {
       id: 'alert-2',
       icon: 'stop',
-      lines: ['AGENT STOPPED: OWNER REVOKED IT, 1 TX', `ITS NEXT CALL REFUSED. REF: ${short(EVIDENCE.deskRevoke)}`],
+      lines: ['AGENT STOPPED: OWNER REVOKED IT, 1 TX', `ITS NEXT CALL REFUSED. REF: ${short(EVIDENCE.latestStop)}`],
       time: stoppedAt ? `${watDay(stoppedAt)} ${wat(stoppedAt)}` : '',
-      href: celoscan(EVIDENCE.deskRevoke),
-      label: `The owner stopped the agent from the desk in one transaction (${EVIDENCE.deskRevoke}); the agent's next call was refused`,
+      href: celoscan(EVIDENCE.latestStop),
+      label: `The owner stopped the agent from the desk in one transaction (${EVIDENCE.latestStop}); the agent's next call was refused`,
     },
-    lineAlert('alert-3', run, EVIDENCE.firstFreelancer, 1),
-    swapAlert('alert-4', run, EVIDENCE.firstFreelancer, 'PAYROLL RUN, TAGGED'),
+    lineAlert('alert-3', run, EVIDENCE.latestPayment, 1),
+    swapAlert('alert-4', run, EVIDENCE.latestPayment, 'PAYROLL RUN, TAGGED'),
   ];
 
   return (

@@ -165,6 +165,10 @@ export const EVIDENCE = {
   deskRegrant: '0xb05ba9ef59954dc298de15b664cb96246826ba48f44e5ce0c378440c229458d8',
   /** E-018: the first real freelancer paid (₦1,500 to Tommy Braz), signed on the desk by the owner's key, tagged. */
   firstFreelancer: '0xfe750155a452f2ee358a6983165e9f5b544b59ba0c8baeb4a888f3637b0c9889',
+  /** E-020: the latest payment, a second ₦1,500 to the same freelancer from today's desk (the one in the demo film). */
+  latestPayment: '0x52143e47a6be6b9ac184eba046a2bbea3b7d559df7ff8083d67d0781b7cd28d1',
+  /** E-021: the latest stop from the desk (in the demo film): revoke(keyHash) from the owner's wallet, tagged. */
+  latestStop: '0x3b322ea325d027ce0bcb618952136e484d4cbeadb75b610361262636a3a945dd',
   /** E-015: the owner raised the session's daily relay-fee cap to 3 CELO (self-call, tagged). */
   feeCap: '0xf18922feece3195b4030dc937e4b987e0086ea0e03bbeb6e142c1ef8915ee28f',
   /** E-013: the agent registered its ERC-8004 identity (agent 10095), tagged. */
