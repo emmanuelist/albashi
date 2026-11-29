@@ -19,9 +19,15 @@ const CODE = 'celo_3f5cac8c49f6';
 const REVOKE_SELECTOR = '0xb75c7dc6'; // revoke(bytes32) on the owner's Altana account
 
 const pub = createPublicClient({ chain: celo, transport: http('https://forno.celo.org', { retryCount: 4 }) });
+// forno sometimes answers "not found" for a mined transaction (a lagging node behind the load balancer): ask again.
+const settled = async (read, tries = 6) => {
+  for (let i = 1; ; i++) {
+    try { return await read(); } catch (e) { if (i >= tries) throw e; await new Promise((r) => setTimeout(r, 1500 * i)); }
+  }
+};
 const [tx, receipt, tag, rtx, rreceipt] = await Promise.all([
-  pub.getTransaction({ hash: RUN }), pub.getTransactionReceipt({ hash: RUN }), verifyTx({ client: pub, hash: RUN }),
-  pub.getTransaction({ hash: REVOKE }), pub.getTransactionReceipt({ hash: REVOKE }),
+  settled(() => pub.getTransaction({ hash: RUN })), settled(() => pub.getTransactionReceipt({ hash: RUN })), settled(() => verifyTx({ client: pub, hash: RUN })),
+  settled(() => pub.getTransaction({ hash: REVOKE })), settled(() => pub.getTransactionReceipt({ hash: REVOKE })),
 ]);
 
 const toFreelancer = receipt.logs
