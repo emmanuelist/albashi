@@ -4,7 +4,7 @@ _Last verified: 2026-11-28 14:10 UTC_
 **Thesis:** Albashi pays your freelancers in naira, and its agent can only pay the payslip you signed.
 **Milestone:** M1 done (E-018: a real freelancer paid). M2's reversal beats done on mainnet (E-019); its outside-agency run is the user's. M3 (UI pass, due 3 Dec) in progress: critique 24 → 28/40; benchmark 28 Nov fix list in PLAN (fixes 1-5) · **Deadline:** 2026-12-07 09:00 UTC
 **Next action:** M3 fixes 2-3 (proof page first screen shows E-018; revoke visible to a stranger on the desk), then fix 4, the demo video, recorded with apps/agent/scripts/drive-desk.ts and described as signed by the owner's wallet (D-015).
-**Submission:** register fully with the video before AskBots round 2 (event page: Fri 4 Dec; Celo's 26 Nov message said Thu 3 Dec: be ready by 3 Dec). Draft answers: internal/SUBMISSION.md (updated 28 Nov). Altana product review filed: https://github.com/altananetwork/altana-sdk/issues/176.
+**Submission:** SUBMITTED 29 Nov on Loops House (tracks: Stablecoin Corridors · Altana Smart Agentic Wallets), film https://youtu.be/GOoSKsz7JCU, X post https://x.com/emmanuelcesc/status/2126968573856022739. AskBots round 2 (4 Dec) reviews the pushed repo, free. Deadline 7 Dec 09:00 UTC: run /hackathon preflight before it. Feature freeze: no changes to the payment path.
 **People (user):** an outside agency's payroll with several freelancers (M2, traction); Tommy's cNGN cash-out to a bank (which app, fees, time); Celo DevRel's answer on the agent wallet (asked 21 Nov); report the wallet-security warning seen on albashi.vercel.app in MetaMask.
 **Agent wallet on file:** `0x1Bce3F6267983dfAb58CED6261EF05a28E168ce8` (D-011), ERC-8004 agent 10095 (E-013).
 
