@@ -883,6 +883,8 @@ export default function DeskApp(props: DeskProps) {
               </>
             ) : <p className="meta">Celo didn’t answer; the balance can’t be read right now.</p>}
           </section>
+          {/* The thesis, verbatim (docs/EVIDENCE.md C-1), so the desk says what it is to anyone who lands here first. */}
+          <p className="read-at thesis-line">Albashi pays your freelancers in naira, and its agent can only pay the payslip you signed.</p>
           <p className="read-at">Read from Celo at <span className="mono">{wat(new Date(props.readAt))}</span> WAT · owner <a className="mono" href={celoscanAddr(props.owner)} target="_blank" rel="noreferrer">{short(props.owner)}</a></p>
         </aside>
       </div>
