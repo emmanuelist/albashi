@@ -18,7 +18,7 @@
 | Altana: *Agent acts from an Altana wallet on Celo mainnet* | The agent `0x1Bce…8ce8` submits the owner's session intents to Altana's Orchestrator, acting as the owner's Altana wallet `0x0Eca…D4B1` (E-018) |
 | Altana: *At least one session key with a spend cap, contract allowlist, or expiry, shown in the demo* | The session may call only the pay-run contract's `run`, until 21 Jan 2027, with a 3 CELO/day fee cap: read live on the [desk](https://albashi.vercel.app/desk) under "What the agent can do" (E-015, E-019) |
 | Altana: *The demo shows a revoke transaction and the agent being stopped* | The owner pressed Stop the agent on the desk: [0x0fd2…6341](https://celoscan.io/tx/0x0fd2eb83f29afa64940df3cbf08af305fc89d49d100ecb9672251b50d8256341); the agent's next call was refused by Altana's relay ("key hash … is unknown"), then its permission was given back (E-019; [before/after checks](docs/evidence/)) |
-| Both: *ERC-8004 identity* | Agent 10095, owned by the agent wallet: [registration](https://celoscan.io/tx/0x025485429c8ddd3d78f4bc117f349ac935209868fb7f59455c8086ea8d179318), [agent file](https://albashi.vercel.app/.well-known/agent-registration.json) (E-013) |
+| Both: *ERC-8004 identity* | Agent 10095, owned by the agent wallet: [registration](https://celoscan.io/tx/0x025485429c8ddd3d78f4bc117f349ac935209868fb7f59455c8086ea8d179318) (E-013); agent 10245, owned by the owner's Altana wallet: [registration](https://celo.blockscout.com/tx/0x18441212de02f0c075dc649336523d4b9f25f4219e8740c485a09809a33ec7e6) (E-022); [agent file](https://albashi.vercel.app/.well-known/agent-registration.json) |
 
 ## Proof: what already works on Celo mainnet
 
@@ -83,7 +83,7 @@ owner ── one transaction revokes the session ──► the agent is stopped
 | Self-relay | agent EOA submits session intents to the Orchestrator | in product code, used by the pay run (E-005, E-010) |
 | Pay-run contract | pays only a signed payslip, at or above the signed rate, from the owner's float | live on mainnet (E-008, E-010, E-011); not audited |
 | Owner desk | payslip, signing, live pay run, stop the agent, receipts | live at [/desk](https://albashi.vercel.app/desk) (E-016, E-018, E-019) |
-| ERC-8004 identity | one identity for Albashi's agent | agent 10095 (E-013) |
+| ERC-8004 identity | one identity for Albashi's agent | agent 10095 on the agent wallet (E-013); agent 10245 on the owner's Altana wallet, the event wallet on file (E-022) |
 
 ## Who it's for, and what's next
 

@@ -36,7 +36,8 @@ export function withdrawFloatCall(payRun: Address, amount: bigint) {
 }
 
 export function altana() {
-  // The owner's wallet registers no ERC-8004 identity of its own; Albashi's agent holds the one identity (D-004).
+  // The SDK registers no identity here. The agent EOA holds agent 10095 (E-013); the owner wallet registered agent
+  // 10245 once, by script (E-022, D-016).
   return createClient({ chains: [CELO], agentIdentity: false });
 }
 

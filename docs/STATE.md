@@ -6,7 +6,7 @@ _Last verified: 2026-11-28 14:10 UTC_
 **Next action:** M3 fixes 2-3 (proof page first screen shows E-018; revoke visible to a stranger on the desk), then fix 4, the demo video, recorded with apps/agent/scripts/drive-desk.ts and described as signed by the owner's wallet (D-015).
 **Submission:** SUBMITTED 29 Nov on Loops House (tracks: Stablecoin Corridors · Altana Smart Agentic Wallets), film https://youtu.be/GOoSKsz7JCU, X post https://x.com/emmanuelcesc/status/2126968573856022739. AskBots round 2 (4 Dec) reviews the pushed repo, free. Deadline 7 Dec 09:00 UTC: run /hackathon preflight before it. Feature freeze: no changes to the payment path.
 **People (user):** an outside agency's payroll with several freelancers (M2, traction); Tommy's cNGN cash-out to a bank (which app, fees, time); Celo DevRel's answer on the agent wallet (asked 21 Nov); report the wallet-security warning seen on albashi.vercel.app in MetaMask.
-**Agent wallet on file:** `0x1Bce3F6267983dfAb58CED6261EF05a28E168ce8` (D-011), ERC-8004 agent 10095 (E-013).
+**Event wallet on file:** the owner's Altana wallet `0x0EcaaFc1Bd6f7033d6eb038d8Cbc8a55f900D4B1` (D-016, 4 Dec), ERC-8004 agent 10245 (E-022). The agent EOA `0x1Bce…8ce8` keeps agent 10095 (E-013).
 
 ## Works (verified this session)
 | Capability | Verified by | Evidence |

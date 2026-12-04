@@ -1,0 +1,19 @@
+{
+  "label": "erc8004-register-owner",
+  "hash": "0x18441212de02f0c075dc649336523d4b9f25f4219e8740c485a09809a33ec7e6",
+  "status": "success",
+  "blockNumber": "84493936",
+  "gasUsed": "187132",
+  "effectiveGasPrice": "202500000000",
+  "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+  "agentId": "10245",
+  "owner": "0x0EcaaFc1Bd6f7033d6eb038d8Cbc8a55f900D4B1",
+  "tokenURI": "https://albashi.vercel.app/.well-known/agent-registration.json",
+  "ownerBalance": "1",
+  "attribution": {
+    "codes": [
+      "celo_3f5cac8c49f6"
+    ],
+    "schemaId": 0
+  }
+}
